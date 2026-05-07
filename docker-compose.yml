@@ -1,0 +1,36 @@
+version: "3.9"
+
+services:
+  # The AI Engine - Runs Ollama inside Docker
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama_engine
+    volumes:
+      - ollama_storage:/root/.ollama
+    restart: unless-stopped
+
+  # Your Workspace Controller
+  workspace-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: workspace_ai
+    depends_on:
+      - ollama
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./credentials:/app/credentials
+    environment:
+      # We change this to point to the 'ollama' service name defined above
+      - OLLAMA_HOST=http://ollama:11434
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  ollama_storage:

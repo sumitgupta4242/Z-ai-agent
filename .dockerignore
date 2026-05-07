@@ -1,0 +1,32 @@
+# Git
+.git
+.gitignore
+
+# Credentials — NEVER bake into image
+client_secret.json
+token.json
+credentials/
+
+# Python cache
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Virtual envs
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Streamlit cache
+.streamlit/
