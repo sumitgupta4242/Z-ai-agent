@@ -268,7 +268,7 @@ if not st.session_state.setup_done:
             "Click the button below. A browser window will open asking you to "
             "sign in and grant permissions for Gmail, Calendar, Drive, Sheets, Docs, and Contacts."
         )
-        if os.path.exists("token.json"):
+        if os.path.exists(os.path.join(os.path.expanduser("~"), ".workspace_ai_token.json")):
             st.warning("⚠️ A `token.json` already exists but may be broken. Click Reset to delete it first.")
             if st.button("🗑️ Reset token.json"):
                 clear_token()
